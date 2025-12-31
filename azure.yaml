@@ -1,0 +1,12 @@
+name: azd-appservice-container
+services:
+  web:
+    project: ./web
+    language: dotnet
+    host: appservice
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./scripts/postprovision.ps1
+      interactive: true
