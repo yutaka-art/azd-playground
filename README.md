@@ -32,8 +32,8 @@ Azure Developer CLI（`azd`）をキャッチアップするための検証用�
 ### 1. Azure へログイン
 
 ```powershell
-az login
-azd auth login
+az login --tenant <your-tenant-id>
+azd auth login --tenant-id <your-tenant-id>
 ````
 
 ### 2. 初期化（初回のみ）
@@ -63,13 +63,13 @@ azd hooks run postprovision
 ### リソース削除
 
 ```powershell
-azd down
+azd down --purge
 ```
 
-## ディレクトリ構成（例）
+## ディレクトリ構成
 
 ```text
-.
+.\repository
 ├─ azure.yaml                  # azd プロジェクト定義（services / hooks）
 ├─ infra/
 │  ├─ main.bicep               # ACR + App Service などの IaC
